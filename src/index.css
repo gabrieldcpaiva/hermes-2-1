@@ -1,0 +1,248 @@
+@import "tailwindcss";
+
+:root {
+  --bg-page: #faf9f6;
+  --bg-surface: #ffffff;
+  --bg-muted: #f2efe9;
+  --bg-subtle: #eae6dd;
+  --border-subtle: #e4dfd4;
+  --border-strong: #ccc5b6;
+
+  --ink-primary: #1d2320;
+  --ink-secondary: #48524d;
+  --ink-muted: #66706b;
+
+  --accent: #0f6e6e;
+  --accent-hover: #0a5454;
+  --accent-soft: #e6f2f1;
+  --accent-border: #9fd0cd;
+
+  --warm: #9a541a;
+  --warm-soft: #fcf2e6;
+  --warm-border: #e9c9a2;
+
+  --danger: #922626;
+  --danger-soft: #fdf1f1;
+  --danger-border: #e6b3b3;
+
+  --caution: #7c4d09;
+  --caution-soft: #fef9e8;
+  --caution-border: #ead28d;
+
+  --success: #1b653d;
+  --success-soft: #e9f6ee;
+  --success-border: #a6d7b9;
+
+  --code-bg: #181d1b;
+  --code-header: #222825;
+  --code-ink: #f1eee8;
+  --code-muted: #a9b2ad;
+
+  --font-sans: "Inter", "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-display: "Plus Jakarta Sans", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "JetBrains Mono", "Fira Code", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+.dark {
+  --bg-page: #131715;
+  --bg-surface: #1b201d;
+  --bg-muted: #222824;
+  --bg-subtle: #2b322e;
+  --border-subtle: #2f3833;
+  --border-strong: #46524b;
+
+  --ink-primary: #efede7;
+  --ink-secondary: #c1c8c3;
+  --ink-muted: #939d97;
+
+  --accent: #4ec4be;
+  --accent-hover: #70d7d2;
+  --accent-soft: #163332;
+  --accent-border: #255a58;
+
+  --warm: #f0ae72;
+  --warm-soft: #312315;
+  --warm-border: #5c3e20;
+
+  --danger: #f59c9c;
+  --danger-soft: #341b1b;
+  --danger-border: #6a3131;
+
+  --caution: #f2cf78;
+  --caution-soft: #2e2513;
+  --caution-border: #5e4b20;
+
+  --success: #7fd4a2;
+  --success-soft: #152e20;
+  --success-border: #27593d;
+
+  --code-bg: #0f1311;
+  --code-header: #171c19;
+  --code-ink: #f1eee8;
+  --code-muted: #9aa49f;
+}
+
+@layer base {
+  html {
+    background-color: var(--bg-page);
+    color: var(--ink-primary);
+    font-family: var(--font-sans);
+    font-size: 16px;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--bg-page);
+    color: var(--ink-primary);
+    min-height: 100vh;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+    color: var(--ink-primary);
+    line-height: 1.25;
+  }
+
+  code, pre, kbd {
+    font-family: var(--font-mono);
+  }
+
+  *:focus-visible {
+    outline: 2.5px solid var(--accent);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+}
+
+.prose-measure {
+  max-width: 68ch;
+}
+
+.surface-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 14px;
+}
+
+.muted-card {
+  background-color: var(--bg-muted);
+  border: 1px solid var(--border-subtle);
+  border-radius: 12px;
+}
+
+.inline-code {
+  background-color: var(--bg-muted);
+  border: 1px solid var(--border-subtle);
+  color: var(--ink-primary);
+  padding: 0.08rem 0.36rem;
+  border-radius: 5px;
+  font-size: 0.875em;
+  word-break: break-word;
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Skip to main content */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 100;
+  background: var(--accent);
+  color: #ffffff;
+  padding: 0.75rem 1.25rem;
+  font-weight: 600;
+  border-radius: 0 0 8px 0;
+}
+.skip-link:focus {
+  left: 0;
+}
+
+/* Print / Save as PDF styles */
+@media print {
+  :root, .dark {
+    --bg-page: #ffffff !important;
+    --bg-surface: #ffffff !important;
+    --bg-muted: #f7f7f7 !important;
+    --border-subtle: #d4d4d4 !important;
+    --ink-primary: #111111 !important;
+    --ink-secondary: #333333 !important;
+    --ink-muted: #555555 !important;
+    --code-bg: #f4f4f4 !important;
+    --code-header: #eaeaea !important;
+    --code-ink: #111111 !important;
+    --code-muted: #444444 !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-only {
+    display: block !important;
+  }
+
+  body, html {
+    background: #ffffff !important;
+    color: #111111 !important;
+    font-size: 10.5pt !important;
+    line-height: 1.45 !important;
+  }
+
+  main {
+    padding: 0 !important;
+    margin: 0 !important;
+    max-width: 100% !important;
+  }
+
+  .surface-card, .muted-card {
+    border: 1px solid #cccccc !important;
+    break-inside: avoid;
+    page-break-inside: avoid;
+    box-shadow: none !important;
+  }
+
+  pre {
+    white-space: pre-wrap !important;
+    word-break: break-word !important;
+    border: 1px solid #cccccc !important;
+  }
+
+  a[href^="http"]::after {
+    content: " (" attr(href) ")";
+    font-size: 8.5pt;
+    color: #444444;
+    word-break: break-all;
+  }
+
+  .cite-chip::after {
+    content: "" !important;
+  }
+
+  details > *:not(summary) {
+    display: block !important;
+  }
+
+  h1, h2, h3 {
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+}
+
+.print-only {
+  display: none;
+}
